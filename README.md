@@ -1,81 +1,73 @@
-### Desafio SRE - Serviços de Mensageria
+# Projeto de Serviços de Mensageria
 
-#### Cenário
+## Descrição
+Este projeto tem como objetivo configurar um serviço de mensageria com alta disponibilidade, utilizando Amazon SQS e monitorando com o CloudWatch. Para provisionar, utilizo terraform baseado em módulos com a ideia na organização, reutilização das receitas e melhores práticas.
 
-Você foi contratado como SRE em uma empresa que usa serviços de mensageria para gerenciar a comunicação assíncrona entre microserviços. O sistema precisa ser altamente disponível e resiliente, pois suporta aplicações críticas de negócios.
-
-#### Escolha de Tecnologia
-
-Você pode escolher uma das seguintes tecnologias para realizar o desafio:
-
--   RabbitMQ
-
--   Kafka
-
--   Amazon SQS
-
--   Amazon SNS
-
--   Azure Event Hub
-
--   Qualquer outra tecnologia equivalente
-
-Refira-se à seção **Recursos** abaixo para sugestões de scripts produtores e consumidores.
-
-#### Tarefas
-
-1.  Instalação e Configuração Básica
-
--   Instalação e Configuração: Instale e configure o serviço de mensageria escolhido preferencialmente utilizando Terraform. Se estiver usando um serviço gerenciado na nuvem (como SQS, SNS ou Event Hub), configure o serviço para alta disponibilidade e durabilidade das mensagens. 
-
--   Documentação: Documente o processo de instalação e configuração, incluindo as opções escolhidas para garantir a alta disponibilidade e resiliência.
-
-2.  Monitoramento e Alerta
-
--   Configure alertas de monitoramento (por exemplo, via CloudWatch para serviços AWS) para coletar métricas de desempenho e disponibilidade do serviço de mensageria escolhido.
-
--   Configure alertas para situações críticas, como falha de componentes, aumento de latência, filas crescendo indefinidamente, etc. **(opcional)**
-
-3.  Teste de Resiliência
-
--   Simule falhas no serviço de mensageria e observe o comportamento do sistema. Documente suas observações e explique como o sistema se recupera das falhas.
-
-4.  Otimização e Melhores Práticas
-
--   Identifique possíveis pontos de falha e gargalos no serviço de mensageria escolhido e proponha melhorias.
-
--   Documente as melhores práticas para configuração, operação e manutenção do serviço de mensageria escolhido.
-
-#### Entregáveis
-
-1.  Documentação detalhada da instalação e configuração do serviço de mensageria escolhido.
-
-2.  Dashboards de monitoramento e configurações de alertas. **(opcional)**
-
-3.  Relatórios de testes de resiliência e carga, incluindo observações e recomendações. **(opcional)**
-
-4.  Documentação das melhores práticas e propostas de melhorias.
+## Estrutura do Projeto
+```plaintext
+project/
+├── modules/
+│   ├── sqs/
+│   │   ├── main.tf
+│   │   ├── outputs.tf
+│   │   ├── variables.tf
+│   └── cloudwatch/
+│       ├── main.tf
+│       ├── outputs.tf
+│       ├── variables.tf
+├── scripts/
+│   ├── setup.sh
+│   └── install_prerequisites.sh
+├── entregaveis/
+│   ├── install_config.md
+│   └── testes_analises.md
+├── main.tf
+├── outputs.tf
+├── variables.tf
+└── README.md
 
 
-#### Critérios de Avaliação
+## Papéis dos Arquivos
 
--   Precisão Técnica: Correção e eficácia das configurações e scripts fornecidos.
+### Scripts Shell
 
--   Documentação: Clareza, detalhamento e organização da documentação entregue.
+#### `scripts/pre_requisitos.sh`
+Este script instala os pré-requisitos necessários para executar o projeto, incluindo o AWS CLI e o Terraform. Ele faz o download e a instalação desses componentes, garantindo que o ambiente esteja pronto para uso.
 
--   Monitoramento e Alerta: Adequação das métricas monitoradas e eficácia dos alertas configurados.
+### Arquivos Terraform
 
--   Resiliência e Desempenho: Capacidade de identificar e resolver problemas durante os testes de falha e carga.
+### `versions.tf`
+Neste arquivo está setado as versões do terraform e do AWS Cli que suportam a execução deste projeto.
 
--   Melhores Práticas: Qualidade das sugestões de melhorias e adoção de práticas recomendadas.
+#### `main.tf`
+Fiz o projeto subdividido por módulos. O main.tf principal chamará os demais módulos. A ideia foi deixar mais organizado e reutilizavel.
 
-#### Recursos
+#### `outputs.tf`
+Os arquivos de outputs exportarão valores para os demais módulos.
 
-V. encontrará exemplos de script para produzir e consumir filas neste diretório. É franqueado ao candidato a customização dos mesmos de acordo com suas preferências.
+#### `variables.tf`
+Como um dos focos foi deixar os arquivos reutilizaveis, a utilização de um arquivos dedicado para variaveis, permite que eles sejam utilizados em outros pontos do projeto.
 
-consumer_rabbitmq.py
-consumer_sqs.py
-kafka_consumer.py
-kafka_producer.py
-producer_rabbitmq.py
-producer_sqs.py
+### Módulos Terraform
+
+#### `modules/sqs/main.tf`
+Define os recursos SQS, incluindo a fila principal e a fila DLQ (dead-letter queue).
+
+#### `modules/cloudwatch/main.tf`
+Define os recursos de monitoramento do CloudWatch, incluindo a métrica de alarme da fila SQS e a configuração do SNS para notificações por email.
+
+#### `modules/cloudwatch/outputs.tf`
+Define a saída para o módulo CloudWatch, especificamente o ARN do alarme do CloudWatch.
+
+### Entregáveis
+
+#### `entregaveis/install_config.md`
+Este arquivo será muito importante para entender como pode ser feito setup do projeto e as configurações feitas nas receitas terraform.
+
+####  `entregaveis/testes_analises.md"
+Por fim aqui é apresentado os testes com os resultados e análises
+
+## Os entregáveis estão descritos nos dois arquivos:
+![Instalação e configuração](../entregaveis/install_config.md)
+
+![Testes, resultados e análises](../entregaveis/testes_analises.md)
