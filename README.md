@@ -25,7 +25,7 @@ project/
 ├── outputs.tf
 ├── variables.tf
 └── README.md
-
+````
 
 ## Papéis dos Arquivos
 
