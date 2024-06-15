@@ -68,6 +68,6 @@ Este arquivo será muito importante para entender como pode ser feito setup do p
 Por fim aqui é apresentado os testes com os resultados e análises
 
 ## Os entregáveis estão descritos nos dois arquivos:
-![Instalação e configuração](entregaveis/install_config.md)
+![Instalação e configuração](project/entregaveis/install_config.md)
 
-![Testes, resultados e análises](entregaveis/testes_analises.md)
+![Testes, resultados e análises](project/entregaveis/testes_analises.md)
