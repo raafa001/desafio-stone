@@ -1,18 +1,37 @@
 #!/bin/bash
+set -euo pipefail
 
-# Update and install prerequisites
-sudo apt update -y
-sudo apt install -y unzip wget
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
+}
 
-# Install AWS CLI
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-unzip awscliv2.zip
-sudo ./aws/install
+error_exit() {
+    echo "[ERROR] $*" >&2
+    exit 1
+}
 
-# Install Terraform
-wget https://releases.hashicorp.com/terraform/1.0.10/terraform_1.0.10_linux_amd64.zip
-unzip terraform_1.0.10_linux_amd64.zip
-sudo mv terraform /usr/local/bin/
+command -v sudo >/dev/null 2>&1 || error_exit "sudo is required but not installed."
 
-# Clean up
-rm -rf awscliv2.zip terraform_1.0.10_linux_amd64.zip
+log "Updating system packages..."
+sudo apt update -y || error_exit "Failed to update packages."
+sudo apt install -y unzip wget || error_exit "Failed to install prerequisites."
+
+log "Installing AWS CLI..."
+curl -sS "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" || error_exit "Failed to download AWS CLI."
+unzip -q awscliv2.zip || error_exit "Failed to unzip AWS CLI."
+sudo ./aws/install || error_exit "Failed to install AWS CLI."
+rm -rf awscliv2.zip aws/
+
+log "Installing Terraform..."
+TERRAFORM_VERSION="${TERRAFORM_VERSION:-1.9.0}"
+wget -q "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip" \
+    -O "terraform.zip" || error_exit "Failed to download Terraform."
+unzip -q terraform.zip || error_exit "Failed to unzip Terraform."
+sudo mv terraform /usr/local/bin/ || error_exit "Failed to install Terraform."
+rm -f terraform.zip
+
+log "Verifying installations..."
+aws --version || error_exit "AWS CLI installation failed."
+terraform version || error_exit "Terraform installation failed."
+
+log "All prerequisites installed successfully."

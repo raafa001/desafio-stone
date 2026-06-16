@@ -1,63 +1,23 @@
 #!/bin/bash
+set -euo pipefail
 
-# Teste de carga
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 1"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 2"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 3"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 4"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 5"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 6"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 7"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 8"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 9"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 10"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 11"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 12"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 13"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 14"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 15"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 16"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 17"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 18"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 19"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 20"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 21"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 22"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 23"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 24"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 25"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 26"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 27"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 28"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 29"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 30"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 31"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 32"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 33"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 34"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 35"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 36"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 37"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 38"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 39"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 40"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 41"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 42"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 43"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 44"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 45"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 46"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 47"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 48"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 49"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 50"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 51"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 52"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 53"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 54"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 55"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 56"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 57"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 58"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 59"
-aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone --message-body "Hello SQS - 60"
+QUEUE_URL="${SQS_QUEUE_URL:-https://sqs.us-east-1.amazonaws.com/797780456133/fila-stone}"
+
+if [ -z "${AWS_PROFILE:-}" ] && [ -z "${AWS_ACCESS_KEY_ID:-}" ]; then
+    echo "Error: AWS credentials not configured. Set AWS_PROFILE or AWS_ACCESS_KEY_ID." >&2
+    exit 1
+fi
+
+echo "Starting load test - sending 60 messages to SQS queue..."
+
+for i in $(seq 1 60); do
+    if ! aws sqs send-message \
+        --queue-url "$QUEUE_URL" \
+        --message-body "Hello SQS - ${i}" \
+        --output text \
+        --query 'MessageId' > /dev/null 2>&1; then
+        echo "Error: Failed to send message ${i}" >&2
+    fi
+done
+
+echo "Load test completed. 60 messages sent to ${QUEUE_URL}"
