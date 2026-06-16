@@ -58,11 +58,10 @@ resource "aws_lambda_function" "consumer_sqs" {
   function_name    = "consumer_sqs"
   role             = aws_iam_role.lambda_exec_role.arn
   handler          = "consumer_sqs.lambda_handler"
-  runtime          = "python3.8"
+  runtime          = "python3.9"
   source_code_hash = filebase64sha256("${path.module}/lambda_consumer_payload.zip")
   memory_size      = 128
 
-  # Tempo limite em segundos
   timeout = 60
 
 }
@@ -72,11 +71,10 @@ resource "aws_lambda_function" "producer_sqs" {
   function_name    = "producer_sqs"
   role             = aws_iam_role.lambda_exec_role.arn
   handler          = "producer_sqs.lambda_handler"
-  runtime          = "python3.8"
+  runtime          = "python3.9"
   source_code_hash = filebase64sha256("${path.module}/lambda_producer_payload.zip")
   memory_size      = 128
-  
-  # Tempo limite em segundos
+
   timeout = 60
 
 }

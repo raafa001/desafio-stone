@@ -1,73 +1,120 @@
-# Projeto de Serviços de Mensageria
+# 🚀 Desafio Stone - Mensageria SQS com Terraform
 
-## Descrição
-Este projeto tem como objetivo configurar um serviço de mensageria com alta disponibilidade, utilizando Amazon SQS e monitorando com o CloudWatch. Para provisionar, utilizo terraform baseado em módulos com a ideia na organização, reutilização das receitas e melhores práticas.
+[![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.6-844FBA)](https://www.terraform.io)
+[![AWS](https://img.shields.io/badge/AWS-%3E%3D5.0-FF9900)](https://aws.amazon.com)
 
-## Estrutura do Projeto
+> **🇧🇷 PT-BR:** Projeto de infraestrutura como código para provisionar um sistema de mensageria escalável na AWS utilizando SQS, Lambda e CloudWatch.
+>
+> **🇺🇸 EN:** Infrastructure-as-code project to provision a scalable messaging system on AWS using SQS, Lambda, and CloudWatch.
+
+---
+
+## 📋 Tabela de Conteúdos / Table of Contents
+
+- [🇧🇷 Descrição (PT-BR)](#-descrição-pt-br)
+- [🇺🇸 Description (EN)](#-description-en)
+- [📁 Estrutura / Structure](#-estrutura--structure)
+- [🚀 Como usar / How to Use](#-como-usar--how-to-use)
+- [🧪 Testes / Tests](#-testes--tests)
+- [🔄 Rollback](#-rollback)
+
+---
+
+## 🇧🇷 Descrição (PT-BR)
+
+Este projeto utiliza **Terraform** para provisionar recursos AWS de mensageria:
+
+- **SQS**: Fila principal com DLQ (Dead Letter Queue)
+- **Lambda**: Funções producer e consumer para enviar/consumir mensagens
+- **CloudWatch**: Dashboard e alarmes para monitoramento
+- **SNS**: Notificações por e-mail quando o alarme disparar
+
+### Requisitos
+
+| Ferramenta | Versão |
+|------------|--------|
+| Terraform  | >= 1.6  |
+| AWS CLI    | >= 2.x  |
+| Python     | 3.9+    |
+
+---
+
+## 🇺🇸 Description (EN)
+
+This project uses **Terraform** to provision AWS messaging resources:
+
+- **SQS**: Main queue with DLQ (Dead Letter Queue)
+- **Lambda**: Producer and consumer functions to send/consume messages
+- **CloudWatch**: Dashboard and alarms for monitoring
+- **SNS**: Email notifications when alarms trigger
+
+### Requirements
+
+| Tool       | Version |
+|------------|---------|
+| Terraform  | >= 1.6  |
+| AWS CLI    | >= 2.x  |
+| Python     | 3.9+    |
+
+---
+
+## 📁 Estrutura / Structure
+
 ```plaintext
-project/
-├── modules/
-│   ├── sqs/
-│   │   ├── main.tf
-│   │   ├── outputs.tf
-│   │   ├── variables.tf
-│   └── cloudwatch/
-│       ├── main.tf
-│       ├── outputs.tf
-│       ├── variables.tf
-├── scripts/
-│   ├── setup.sh
-│   └── install_prerequisites.sh
-├── entregaveis/
-│   ├── install_config.md
-│   └── testes_analises.md
-├── main.tf
-├── outputs.tf
-├── variables.tf
-└── README.md
-````
+.
+├── project/
+│   ├── main.tf                    # Terraform root module
+│   ├── variables.tf               # Root variables
+│   ├── outputs.tf                 # Root outputs
+│   ├── versions.tf                # Provider & Terraform versions
+│   ├── terraform.tfvars.example   # Example variables file
+│   ├── modules/
+│   │   ├── sqs/                   # SQS queue + DLQ module
+│   │   ├── cloudwatch/            # CloudWatch monitoring module
+│   │   └── lambda/                # Lambda functions source code
+│   ├── scripts/
+│   │   ├── pre_requisitos.sh      # Install AWS CLI + Terraform
+│   │   └── envio_de_mensagem_awscli.sh  # Load test script
+│   └── entregaveis/               # Deliverables & analysis
+├── docs/
+│   └── ARCHITECTURE.md            # Architecture document
+└── .gitignore
+```
 
-## Papéis dos Arquivos
+---
 
-### Scripts Shell
+## 🚀 Como usar / How to Use
 
-#### `scripts/pre_requisitos.sh`
-Este script instala os pré-requisitos necessários para executar o projeto, incluindo o AWS CLI e o Terraform. Ele faz o download e a instalação desses componentes, garantindo que o ambiente esteja pronto para uso.
+```bash
+# 1. Configure AWS credentials
+export AWS_PROFILE=your-profile
 
-### Arquivos Terraform
+# 2. Deploy infrastructure
+cd project
+terraform init
+terraform plan
+terraform apply
 
-### `versions.tf`
-Neste arquivo está setado as versões do terraform e do AWS Cli que suportam a execução deste projeto.
+# 3. Send test messages
+bash scripts/envio_de_mensagem_awscli.sh
+```
 
-#### `main.tf`
-Fiz o projeto subdividido por módulos. O main.tf principal chamará os demais módulos. A ideia foi deixar mais organizado e reutilizavel.
+---
 
-#### `outputs.tf`
-Os arquivos de outputs exportarão valores para os demais módulos.
+## 🧪 Testes / Tests
 
-#### `variables.tf`
-Como um dos focos foi deixar os arquivos reutilizaveis, a utilização de um arquivos dedicado para variaveis, permite que eles sejam utilizados em outros pontos do projeto.
+See [project/entregaveis/testes_analises.md](project/entregaveis/testes_analises.md) for detailed test results and analysis.
 
-### Módulos Terraform
+---
 
-#### `modules/sqs/main.tf`
-Define os recursos SQS, incluindo a fila principal e a fila DLQ (dead-letter queue).
+## 🔄 Rollback
 
-#### `modules/cloudwatch/main.tf`
-Define os recursos de monitoramento do CloudWatch, incluindo a métrica de alarme da fila SQS e a configuração do SNS para notificações por email.
+```bash
+# Destroy all resources
+cd project
+terraform destroy
 
-#### `modules/cloudwatch/outputs.tf`
-Define a saída para o módulo CloudWatch, especificamente o ARN do alarme do CloudWatch.
-
-### Entregáveis
-
-#### `entregaveis/install_config.md`
-Este arquivo será muito importante para entender como pode ser feito setup do projeto e as configurações feitas nas receitas terraform.
-
-####  `entregaveis/testes_analises.md"
-Por fim aqui é apresentado os testes com os resultados e análises
-
-## Os entregáveis estão descritos nos dois arquivos:
-![Instalação e configuração](project/entregaveis/install_config.md)
-
-![Testes, resultados e análises](project/entregaveis/testes_analises.md)
+# Or destroy specific resources
+terraform destroy -target=module.sqs
+terraform destroy -target=module.cloudwatch
+```
